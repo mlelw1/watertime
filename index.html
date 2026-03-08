@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaterTime | Элитный магазин</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #050508;
+            --card-bg: rgba(15, 20, 30, 0.4);
+            --primary: #00d2ff;
+            --secondary: #9d00ff;
+            --accent: #00ff88;
+            --text-main: #ffffff;
+            --text-muted: #a0a5b1;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            padding-bottom: 80px;
+            overflow-x: hidden;
+        }
+
+        /* Анимированный фон */
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at 15% 50%, rgba(0, 210, 255, 0.1), transparent 25%),
+                        radial-gradient(circle at 85% 30%, rgba(157, 0, 255, 0.1), transparent 25%);
+            animation: pulseBg 10s infinite alternate;
+        }
+
+        @keyframes pulseBg {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        header {
+            padding: 120px 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(5,5,8,0.3), var(--bg-dark)), 
+                        url('https://images.wallpaperscraft.ru/image/single/minecraft_art_game_127116_1920x1080.jpg') center/cover no-repeat;
+            border-bottom: 2px solid rgba(0, 210, 255, 0.3);
+            position: relative;
+            box-shadow: 0 10px 50px rgba(0, 210, 255, 0.1);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 900;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 12px;
+            background: linear-gradient(90deg, #00d2ff, #9d00ff, #00d2ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGlow 3s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(0, 210, 255, 0.4));
+        }
+
+        @keyframes textGlow {
+            to { background-position: 200% center; }
+        }
+
+        .ip-box {
+            margin-top: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid var(--primary);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+        }
+
+        .ip-box:hover {
+            background: var(--primary);
+            color: #000;
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(0, 210, 255, 0.8);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: -30px auto 0;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .notice {
+            background: rgba(255, 170, 0, 0.1);
+            border-left: 5px solid #ffaa00;
+            padding: 20px;
+            border-radius: 0 15px 15px 0;
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .notice i { font-size: 1.8rem; color: #ffaa00; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: skewX(-20deg);
+            transition: 0.6s;
+        }
+
+        .card:hover::before { left: 150%; }
+
+        .card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 210, 255, 0.2);
+        }
+
+        .name {
+            font-size: 2rem;
+            margin: 0;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+        }
+
+        .price-box { margin: 15px 0 25px 0; display: flex; align-items: baseline; gap: 15px; }
+        
+        .price {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--accent);
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .old-price {
+            font-size: 1.3rem;
+            color: #ff4757;
+            text-decoration: line-through;
+            opacity: 0.8;
+            font-weight: 700;
+        }
+
+        ul { list-style: none; padding: 0; margin: 0 0 30px 0; flex-grow: 1; }
+        li {
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 1rem;
+            line-height: 1.4;
+            font-weight: 500;
+        }
+        li i { color: var(--primary); margin-top: 5px; font-size: 0.9rem; }
+
+        .buy-btn {
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            color: #fff;
+            text-align: center;
+            padding: 18px;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 5px 20px rgba(0, 210, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .buy-btn:hover {
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.6);
+            transform: scale(1.05);
+            color: #fff;
+        }
+
+        /* Особые стили для крутых привилегий */
+        .card.premium { border-color: rgba(157, 0, 255, 0.3); }
+        .card.premium .name { color: var(--secondary); text-shadow: 0 0 15px rgba(157, 0, 255, 0.5); }
+        .card.premium .buy-btn { background: linear-gradient(135deg, #9d00ff 0%, #6000ff 100%); box-shadow: 0 5px 20px rgba(157, 0, 255, 0.4); }
+        .card.premium:hover { border-color: var(--secondary); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(157, 0, 255, 0.3); }
+        .card.premium li i { color: var(--secondary); }
+
+        .card.legendary { border-color: rgba(255, 170, 0, 0.4); }
+        .card.legendary .name { color: #ffaa00; text-shadow: 0 0 15px rgba(255, 170, 0, 0.5); }
+        .card.legendary .buy-btn { background: linear-gradient(135deg, #ffaa00 0%, #ff5500 100%); box-shadow: 0 5px 20px rgba(255, 170, 0, 0.4); }
+        .card.legendary:hover { border-color: #ffaa00; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 170, 0, 0.3); }
+        .card.legendary li i { color: #ffaa00; }
+
+    </style>
+</head>
+<body>
+
+<div class="bg-animation"></div>
+
+<header>
+    <h1>WATER TIME</h1>
+    <div class="ip-box" onclick="copyIP()">
+        <i class="fas fa-gamepad"></i>
+        <span id="ip-text">watertime.mc-join.net</span>
+        <i class="fas fa-copy"></i>
+    </div>
+</header>
+
+<div class="container">
+    <div class="notice">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>ВНИМАНИЕ: При оплате через ЮMoney ОБЯЗАТЕЛЬНО указывайте свой игровой НИК в поле "Сообщение"! Иначе донат не выдастся.</span>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h2 class="name">Барон</h2>
+            <div class="price-box"><span class="old-price">69₽</span><span class="price">9₽</span></div>
+            <ul>
+                <li><i class="fas fa-terminal"></i> /kit baron, /salary, /crawl</li>
+                <li><i class="fas fa-home"></i> 2 точки дома, 3 региона</li>
+                <li><i class="fas fa-shopping-cart"></i> 6 слотов аукциона</li>
+                <li><i class="fas fa-clock"></i> Задержка ТП: 7 сек</li>
+            </ul>
+            <a href="https://yoomoney.ru/transfer/quickpay?receiver=4100119488844730&sum=9&label=Baron" class="buy-btn" target="_blank">Купить</a>
+        </div>
+
+        <div class="card">
+            <h2 class="name">Страж</h2>
+            <div class="price-box"><span class="old-price">129₽</span><span class="price">15₽</span></div>
+            <ul>
+                <li><i class="fas fa-terminal"></i> /kit strazh, /suicide, /dchat</li>
+                <li><i class="fas fa-home"></i> 2 точки дома, 3 региона</li>
+                <li><i class="fas fa-shopping-cart"></i> 7 слотов аукциона</li>
+                <li><i class="fas fa-clock"></i> Задержка ТП: 6 сек</li>
+            </ul>
+            <a href="https://yoomoney.ru/transfer/quickpay?receiver=4100119488844730&sum=15&label=Strazh" class="buy-btn" target="_blank">Купить</a>
+        </div>
+
+        <div class="card">
+            <h2 class="name">Герой</h2>
+            <div class="price-box"><span class="old-price">249₽</span><span class="price">25₽</span></div>
+            <ul>
+                <li><i class="fas fa-terminal"></i> /kit hero, /hat, /top</li>
+                <li><i class="fas fa-home"></i> 2 точки дома, 4 региона</li>
+                <li><i class="fas fa-shopping-cart"></i> 8 слотов аукциона</li>
+                <li><i class="fas fa-clock"></i> Задержка ТП: 6 сек</li>
+            </ul>
+            <a href="https://yoomoney.ru/transfer/quickpay?receiver=4100119488844730&sum=25&label=Hero" class="buy-btn" target="_blank">Купить</a>
+        </div>
+
+        <div class="card">
+            <h2 class="name">Аспид</h2>
+            <div class="price-box"><span class="old-price">389₽</span><span class="price">39₽</span></div>
+            <ul>
+                <li><i class="fas fa-terminal"></i> /kit aspid, /clear, /heal, /feed</li>
+                <li><i class="fas fa-home"></i> 2 точки дома, 4 региона</li>
+                <li><i class="fas fa-shopping-cart"></i> 9 слотов аукциона</li>
+                <li><i class="fas fa-clock"></i> Задержка ТП: 5 сек</li>
+            </ul>
+            <a href="https://yoomoney.ru/transfer/quickpay?receiver=4100119488844730&sum=39&label=Aspid" class="buy-btn" target="_blank">Купить</a>
+        </div>
+
+        <div class="card">
+            <h2 class="name">Сквид</h2>
+            <div class="price-box"><span class="old-price">549₽</span><span class="price">49₽</span></div>
+            <ul>
+                <li><i class="fas fa-terminal"></i> /kit squid, /back, /ec, /wbench</li>
+                <li><i class="fas fa-star"></i> Сохранение опыта, цветной чат</li>
+                <li><i class="fas fa-home"></i> 3 точки дома, 5 регионов</li>
+                <li><i class="fas fa-shopping-cart"></i> 10 слотов аукциона</li>
+            </ul>
+            <a href="https://yoomoney.ru/transfer/quickpay?receiver=4100119488844730&sum=49&label=Squid" class="buy-btn" target="_blank">Купить</a>
+        </div>
+
+        <div class="card">
+            <h2 class="name">Глава</h2>
+            <div class="price-box"><span class="old-price">879₽</span><span class="price">69₽</span></div>
+            <ul>
+                <li><i class="fas fa-terminal"></i> /kit glava, /bc, /eext, /exp_free</li>
+                <li><i class="fas fa-wrench"></i> Починка: 1 предмет (/fix)</li>
+                <li><i class="fas fa-home"></i> 5 точек дома, 6 регионов</li>
+                <li><i class="fas fa-clock"></i> Задержка ТП: 4 сек</li>
+            </ul>
+            <a href="https://yoomoney.ru/transfer/quickpay?receiver=4100119488844730&sum=69&label=Glava" class="buy-btn" target="_blank">Купить</a>
+        </div>
+
+        <div class="card premium">
+            <h2 class="name">Элита</h2>
+            <div class="price-box"><span class="old-price">3500₽</span><span class="price">119₽</span></div>
+            <ul>
+                <li><i class="fas fa-crown"></i> /kit elite, /god (бессмертие)</li>
+                <li><i class="fas fa-heart"></i> /heal и /feed на других игроков</li>
+                <li><i class="fas fa-home"></i> 6 точек дома, 6 регионов</li>
+                <li><i class="fas fa-clock"></i> Задержка ТП: 3 сек</li>
+            </ul>
+            <a href="https://yoomoney.ru/transfer/quickpay?receiver=4100119488844730&sum=119&label=Elite" class="buy-btn" target="_blank">Купить</a>
+        </div>
+
+        <div class="card legendary">
+            <h2 class="name">Титан</h2>
+            <div class="price-box"><span class="old-price">5000₽</span><span class="price">139₽</span></div>
+            <ul>
+                <li><i class="fas fa-bolt"></i> /kit titan, /craft, /enderchest</li>
+                <li><i class="fas fa-users"></i> Сила: /feedall, /healall</li>
+                <li><i class="fas fa-home"></i> 15 домов, 30 регионов</li>
+                <li><i class="fas fa-shopping-cart"></i> 35 слотов аукциона</li>
+            </ul>
+            <a href="https://yoomoney.ru/transfer/quickpay?receiver=4100119488844730&sum=139&label=Titan" class="buy-btn" target="_blank">Купить</a>
+        </div>
+
+        <div class="card">
+            <h2 class="name">Принц</h2>
+            <div class="price-box"><span class="old-price">4600₽</span><span class="price">149₽</span></div>
+            <ul>
+                <li><i class="fas fa-terminal"></i> /kit princ, /near, /extall</li>
+                <li><i class="fas fa-wrench"></i> Починка: 6 предметов (/fix)</li>
+                <li><i class="fas fa-home"></i> 7 точек дома, 7 регионов</li>
+                <li><i class="fas fa-clock"></i> Задержка ТП: 3 сек</li>
+            </ul>
+            <a href="https://yoomoney.ru/transfer/quickpay?receiver=4100119488844730&sum=149&label=Prince" class="buy-btn" target="_blank">Купить</a>
+        </div>
+
+        <div class="card premium">
+            <h2 class="name">Князь</h2>
+            <div class="price-box"><span class="old-price">7990₽</span><span class="price">169₽</span></div>
+            <ul>
+                <li><i class="fas fa-crown"></i> /kit knyaz, /fly, /speed, /anvil</li>
+                <li><i class="fas fa-gavel"></i> Управление: /tempmute, /unmute</li>
+                <li><i class="fas fa-wrench"></i> Починка: 18 предметов (/fix)</li>
+                <li><i class="fas fa-clock"></i> Задержка ТП: 2 сек</li>
+            </ul>
+            <a href="https://yoomoney.ru/transfer/quickpay?receiver=4100119488844730&sum=169&label=Knyaz" class="buy-btn" target="_blank">Купить</a>
+        </div>
+
+        <div class="card premium">
+            <h2 class="name">Герцог</h2>
+            <div class="price-box"><span class="old-price">15000₽</span><span class="price">199₽</span></div>
+            <ul>
+                <li><i class="fas fa-crown"></i> /kit Gercog, /salary, /exp_free</li>
+                <li><i class="fas fa-wrench"></i> <b>Починка ВСЕГО:</b> /fix all</li>
+                <li><i class="fas fa-rocket"></i> Вход на полный сервер, <b>ТП без задержки</b></li>
+                <li><i class="fas fa-home"></i> 8 домов, 15 регионов</li>
+            </ul>
+            <a href="https://yoomoney.ru/transfer/quickpay?receiver=4100119488844730&sum=199&label=Gercog" class="buy-btn" target="_blank">Купить</a>
+        </div>
+
+        <div class="card legendary">
+            <h2 class="name">Каратель</h2>
+            <div class="price-box"><span class="old-price">17000₽</span><span class="price">269₽</span></div>
+            <ul>
+                <li><i class="fas fa-bolt"></i> /kit karatel, /tpahere, /expkaratel</li>
+                <li><i class="fas fa-wind"></i> Полет без элитр: /efly</li>
+                <li><i class="fas fa-gift"></i> Случайный аирдроп: /randomair</li>
+                <li><i class="fas fa-home"></i> 10 домов, 20 регионов</li>
+            </ul>
+            <a href="https://yoomoney.ru/transfer/quickpay?receiver=4100119488844730&sum=269&label=Karatel" class="buy-btn" target="_blank">Купить</a>
+        </div>
+
+        <div class="card legendary">
+            <h2 class="name">Геракл</h2>
+            <div class="price-box"><span class="old-price">18500₽</span><span class="price">349₽</span></div>
+            <ul>
+                <li><i class="fas fa-bolt"></i> /kit heracles</li>
+                <li><i class="fas fa-eye-slash"></i> <b>Полная невидимость:</b> /vanish</li>
+                <li><i class="fas fa-search"></i> <b>Шпионаж:</b> /invsee (чужой инвентарь)</li>
+                <li><i class="fas fa-home"></i> 12 домов, 25 регионов, 30 слотов</li>
+            </ul>
+            <a href="https://yoomoney.ru/transfer/quickpay?receiver=4100119488844730&sum=349&label=Heracles" class="buy-btn" target="_blank">Купить</a>
+        </div>
+
+    </div>
+</div>
+
+<footer style="text-align: center; margin-top: 80px; padding: 20px; font-weight: 700; color: rgba(255,255,255,0.2); letter-spacing: 2px;">
+    WATERTIME © 2026. СОЗДАНО ДЛЯ ЛЕГЕНД.
+</footer>
+
+<script>
+    function copyIP() {
+        const ip = document.getElementById('ip-text').innerText;
+        navigator.clipboard.writeText(ip);
+        
+        const box = document.querySelector('.ip-box');
+        const originalHtml = box.innerHTML;
+        
+        box.innerHTML = '<i class="fas fa-check"></i><span style="letter-spacing: 1px;">IP СКОПИРОВАН!</span>';
+        box.style.background = '#00ff88';
+        box.style.color = '#000';
+        box.style.borderColor = '#00ff88';
+        box.style.boxShadow = '0 0 30px rgba(0, 255, 136, 0.6)';
+        
+        setTimeout(() => {
+            box.innerHTML = originalHtml;
+            box.style = '';
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
